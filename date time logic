@@ -1,0 +1,98 @@
+display shedule
+=====================================================================================================================
+<?php
+// Assuming you have already established a database connection
+// Replace 'your_host', 'your_username', 'your_password', and 'your_database' with your actual database credentials
+$mysqli = new mysqli('your_host', 'your_username', 'your_password', 'your_database');
+
+// Check connection
+if ($mysqli->connect_error) {
+    die("Connection failed: " . $mysqli->connect_error);
+}
+
+// Query to retrieve date and time values from the database
+$query = "SELECT event_name, event_date, event_time FROM events ORDER BY event_date, event_time";
+$result = $mysqli->query($query);
+
+// Check if there are any events
+if ($result->num_rows > 0) {
+    echo "<h2>Schedule</h2>";
+    echo "<table border='1'>";
+    echo "<tr><th>Event</th><th>Date</th><th>Time</th></tr>";
+    // Output data of each row
+    while ($row = $result->fetch_assoc()) {
+        echo "<tr>";
+        echo "<td>" . $row["event_name"] . "</td>";
+        echo "<td>" . $row["event_date"] . "</td>";
+        echo "<td>" . $row["event_time"] . "</td>";
+        echo "</tr>";
+    }
+    echo "</table>";
+} else {
+    echo "No events scheduled.";
+}
+
+// Close database connection
+$mysqli->close();
+?>
+
+
+
+
+
+
+Free the date 
+=====================================================================================================================
+
+<?php
+// Assuming you have already established a database connection
+// Replace 'your_host', 'your_username', 'your_password', and 'your_database' with your actual database credentials
+$mysqli = new mysqli('your_host', 'your_username', 'your_password', 'your_database');
+
+// Check connection
+if ($mysqli->connect_error) {
+    die("Connection failed: " . $mysqli->connect_error);
+}
+//  $sql="insert into Appointment_booking values('$_POST[lastname]','$_POST[firstname]','$_POST[middlename]','$_POST[dob]','$_POST[gender]','$_POST[emailid]','$_POST[mobno]','$_POST[ClinicPlace]','$_POST[TypeOfSpecialist]','$_POST[Reason]','$_POST[date]','$_POST[time]')";
+// Get the current date
+$currentDate = date('Y-m-d');
+
+// Get bookings for the current day
+$query = "SELECT event_time FROM events WHERE event_date = '$currentDate'";
+$result = $mysqli->query($query);
+
+// Check if there are any bookings
+$bookedSlots = array();
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        $bookedSlots[] = $row['event_time'];
+    }
+}
+
+// Generate time slots for the next da
+$nextDay = date('Y-m-d', strtotime($currentDate . ' +1 day'));
+$availableSlots = array();
+$startTime = strtotime('08:00:00'); // Assuming the day starts at 8 AM
+$endTime = strtotime('18:00:00');   // Assuming the day ends at 6 PM
+$timeInterval = 30 * 60;             // Assuming time slots are 30 minutes
+
+for ($time = $startTime; $time < $endTime; $time += $timeInterval) {
+    $timeSlot = date('H:i:s', $time);
+    if (!in_array($timeSlot, $bookedSlots)) {
+        $availableSlots[] = $timeSlot;
+    }
+}
+
+// Display available time slots for the next day
+if (empty($availableSlots)) {
+    echo "No available time slots for the next day.";
+} else {
+    echo "Available time slots for the next day ($nextDay):<br>";
+    foreach ($availableSlots as $slot) {
+        echo "$slot<br>";
+    }
+}
+
+// Close database connection
+$mysqli->close();
+?>

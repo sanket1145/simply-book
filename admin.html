@@ -1,0 +1,1780 @@
+<html>
+<head>
+
+    <title>Admin</title>
+   <style>
+    *{
+    padding:0px;
+    margin:0px;
+}
+html{
+  scroll-behavior: smooth;
+}
+.mainback{
+   /* background-image: url('Images/userback1.jpg');*/
+    background-size: 100% ;
+    width:100%;
+    height:100vh;
+    background-color: #000;
+  
+}
+.navbar
+{
+    width:100%;
+    height:110px;
+    
+    background-color: rgb(0, 0, 0);
+}
+.logo
+{
+    padding-left: 20px;
+    padding-top: 15px;
+    width:7%;
+    height:80px; 
+}
+.logo img{
+    height:80px;
+    width:80px;
+    border-radius: 50%;
+}
+
+.name{
+    position: absolute;
+    top:1%;
+    font-family: 'Alfa Slab One', cursive;
+    left:23%;
+    font-size: 90px;
+    color: azure;
+
+}
+.waviy {
+    position: relative;
+   /*-webkit-box-reflect: below -20px linear-gradient(transparent, rgba(0, 0, 0, 0.2));*/
+    font-size: 60px;
+  }
+  .waviy span {
+    font-family: sans-serif;
+    position: relative;
+    display: inline-block;
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: uppercase;
+    animation: waviy 1s infinite;
+    animation-delay: calc(.1s * var(--i));
+    
+  }
+  @keyframes waviy {
+    0%,40%,100% {
+      transform: translateY(0)
+    }
+    20% {
+      transform: translateY(-20px)
+    }
+
+  }
+
+  .menu {
+    position: absolute;
+    top:7%;
+    right:3%;
+  }
+ a
+  {
+    text-decoration: none;
+    list-style: none;
+    display: inline;
+    margin-left: 50px; 
+    font-weight: bold;
+    color: cornsilk;
+    font-size: 20px; 
+  }
+ a:hover
+  {
+    color: #00d9ff;
+    font-style: italic;
+    font-display: block;
+  }
+ 
+
+.paraimg img 
+{
+ position: absolute;
+ top:29%;
+ left:21%;
+ height:120px;
+ width:120px;
+ border-radius: 10%;
+
+}
+.para1
+{
+    position: absolute;
+    top:30%;
+    left:4%;
+    font-size: 22px;
+    line-height: 55px;
+   color: #ffffff;
+ font-style: italic;
+    font-family:  serif;
+
+}
+  .rightmenue
+  
+  {
+
+ position: absolute;
+ top:60px;
+ left:969px;
+  }
+  .rightmenue img
+  
+  {
+
+ height:810px;
+ width:550px;
+  }
+  .para2
+  {
+    position: absolute;
+    top:12%;
+    left:30%;
+    font-size: 30px;
+    font-weight: bolder;
+    font-style: italic;
+
+  }
+ .allbutton
+  
+  {
+
+ position: absolute;
+ top:23%;
+ left:50%;
+
+  }
+  .allimg
+  
+  {
+
+ position: absolute;
+
+ top:23%;
+left: 35%;
+
+  }
+  .allimg img
+  
+  {
+
+ height: 65px;
+ width: 65px;
+ border-radius: 45%;
+
+  }
+  
+
+  .glow-on-hover {
+    width: 220px;
+    height: 50px;
+    font-family: 'Times New Roman';
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    outline: none;
+    color: #fff;
+    background: #111;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 10px;
+}
+
+.glow-on-hover:before {
+    content: '';
+    background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    position: absolute;
+    top: -2px;
+    left:-2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing 20s linear infinite;
+    opacity: 0;
+    transition: opacity .3s ease-in-out;
+    border-radius: 10px;
+}
+
+.glow-on-hover:active {
+    color: #000
+}
+
+.glow-on-hover:active:after {
+    background: transparent;
+}
+
+.glow-on-hover:hover:before {
+    opacity: 1;
+}
+
+.glow-on-hover:after {
+    z-index: -1;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+@keyframes glowing {
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+}
+
+@import url('https://fonts.googleapis.com/css?family=Exo:400,700');
+
+
+
+
+
+
+.context {
+    width: 100%;
+    position: absolute;
+    top:0vh;
+    
+}
+
+.context h1{
+    text-align: center;
+    color: #fff;
+    font-size: 50px;
+}
+
+
+.area{
+    background: #4e54c8;  
+    background: -webkit-linear-gradient(to left, #8f94fb, #4e54c8);  
+    width: 100%;
+    height:84.8vh;
+    
+   
+}
+
+.circles{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.circles li{
+    position: absolute;
+    display: block;
+    list-style: none;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    animation: animate 25s linear infinite;
+    bottom: -150px;
+    
+}
+
+.circles li:nth-child(1){
+    left: 25%;
+    width: 80px;
+    height: 80px;
+    animation-delay: 0s;
+}
+
+
+.circles li:nth-child(2){
+    left: 10%;
+    width: 20px;
+    height: 20px;
+    animation-delay: 2s;
+    animation-duration: 12s;
+}
+
+.circles li:nth-child(3){
+    left: 70%;
+    width: 20px;
+    height: 20px;
+    animation-delay: 4s;
+}
+
+.circles li:nth-child(4){
+    left: 40%;
+    width: 60px;
+    height: 60px;
+    animation-delay: 0s;
+    animation-duration: 18s;
+}
+
+.circles li:nth-child(5){
+    left: 65%;
+    width: 20px;
+    height: 20px;
+    animation-delay: 0s;
+}
+
+.circles li:nth-child(6){
+    left: 75%;
+    width: 110px;
+    height: 110px;
+    animation-delay: 3s;
+}
+
+.circles li:nth-child(7){
+    left: 35%;
+    width: 150px;
+    height: 150px;
+    animation-delay: 7s;
+}
+
+.circles li:nth-child(8){
+    left: 50%;
+    width: 25px;
+    height: 25px;
+    animation-delay: 15s;
+    animation-duration: 45s;
+}
+
+.circles li:nth-child(9){
+    left: 20%;
+    width: 15px;
+    height: 15px;
+    animation-delay: 2s;
+    animation-duration: 35s;
+}
+
+.circles li:nth-child(10){
+    left: 85%;
+    width: 150px;
+    height: 150px;
+    animation-delay: 0s;
+    animation-duration: 11s;
+}
+
+
+
+@keyframes animate {
+
+    0%{
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+        border-radius: 0;
+    }
+
+    100%{
+        transform: translateY(-1000px) rotate(720deg);
+        opacity: 0;
+        border-radius: 50%;
+    }
+
+}
+
+.bottom .but1
+{
+    position: absolute;
+    top:70%;
+    left:5%;
+}
+.bottom .but2
+{
+    position: absolute;
+    top:70%;
+    left:22%;
+}
+.bottom .but3
+{
+    position: absolute;
+   
+    top:83%;
+    left:13%;
+}
+.bottom .but4
+{
+    position: absolute;
+    top: 83%;
+    left:30%;
+}
+
+
+.but1 {
+  align-items: center;
+  appearance: none;
+  background-image: radial-gradient(100% 100% at 100% 0, #e5ff53 0, #f37500 100%);
+  border: 0;
+  border-radius: 6px;
+  box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: "JetBrains Mono",monospace;
+  height: 48px;
+  justify-content: center;
+  line-height: 1;
+  list-style: none;
+  overflow: hidden;
+  padding-left: 16px;
+  padding-right: 16px;
+  position: relative;
+  text-align: left;
+  text-decoration: none;
+  transition: box-shadow .15s,transform .15s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  white-space: nowrap;
+  will-change: box-shadow,transform;
+  font-size: 18px;
+}
+
+.but1:focus {
+  box-shadow: #3c4fe0 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+}
+
+.but1:hover {
+  box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+  transform: translateY(-2px);
+}
+
+.but1:active {
+  box-shadow: #3c4fe0 0 3px 7px inset;
+  transform: translateY(2px);
+}
+
+
+.but2 {
+    align-items: center;
+    appearance: none;
+    background-image: radial-gradient(100% 100% at 100% 0, #e5ff53 0, #f37500 100%);
+    border: 0;
+    border-radius: 6px;
+    box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
+    box-sizing: border-box;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: "JetBrains Mono",monospace;
+    height: 48px;
+    justify-content: center;
+    line-height: 1;
+    list-style: none;
+    overflow: hidden;
+    padding-left: 16px;
+    padding-right: 16px;
+    position: relative;
+    text-align: left;
+    text-decoration: none;
+    transition: box-shadow .15s,transform .15s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+    will-change: box-shadow,transform;
+    font-size: 18px;
+  }
+  
+  .but2:focus {
+    box-shadow: #3c4fe0 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+  }
+  
+  .but2:hover {
+    box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+    transform: translateY(-2px);
+  }
+  
+  .but2:active {
+    box-shadow: #3c4fe0 0 3px 7px inset;
+    transform: translateY(2px);
+  }
+
+
+
+
+  .but3 {
+    align-items: center;
+    appearance: none;
+    background-image: radial-gradient(100% 100% at 100% 0, #e5ff53 0, #f37500 100%);
+    border: 0;
+    border-radius: 6px;
+    box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
+    box-sizing: border-box;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: "JetBrains Mono",monospace;
+    height: 48px;
+    justify-content: center;
+    line-height: 1;
+    list-style: none;
+    overflow: hidden;
+    padding-left: 16px;
+    padding-right: 16px;
+    position: relative;
+    text-align: left;
+    text-decoration: none;
+    transition: box-shadow .15s,transform .15s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+    will-change: box-shadow,transform;
+    font-size: 18px;
+  }
+  
+  .but3:focus {
+    box-shadow: #3c4fe0 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+  }
+  
+  .but3:hover {
+    box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+    transform: translateY(-2px);
+  }
+  
+  .but3:active {
+    box-shadow: #3c4fe0 0 3px 7px inset;
+    transform: translateY(2px);
+  }
+
+
+
+  .but4 {
+    align-items: center;
+    appearance: none;
+    background-image: radial-gradient(100% 100% at 100% 0, #e5ff53 0, #f37500 100%);
+    border: 0;
+    border-radius: 6px;
+    box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
+    box-sizing: border-box;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: "JetBrains Mono",monospace;
+    height: 48px;
+    justify-content: center;
+    line-height: 1;
+    list-style: none;
+    overflow: hidden;
+    padding-left: 16px;
+    padding-right: 16px;
+    position: relative;
+    text-align: left;
+    text-decoration: none;
+    transition: box-shadow .15s,transform .15s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+    will-change: box-shadow,transform;
+    font-size: 18px;
+  }
+  
+  .but4:focus {
+    box-shadow: #3c4fe0 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+  }
+  
+  .but4:hover {
+    box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+    transform: translateY(-2px);
+  }
+  
+  .but4:active {
+    box-shadow: #3c4fe0 0 3px 7px inset;
+    transform: translateY(2px);
+  }
+
+
+  .mainback2{
+margin-top: 15px;
+    height:100%;
+    width:65%;
+    background-color: #ffffff;
+  }
+  .head2{
+    position: absolute;
+    left:45%;
+    font-size: 25px;
+    font-family:  sans-serif;
+  }
+  .quote11 h2
+  {
+   position: absolute;
+   top:115%;
+   left:8%;
+   font-size: 30px;
+   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+   font-style: italic;
+   color: #4f4848;
+
+  }
+  .quote11 p
+  {
+   position: absolute;
+   top:125%;
+   left:8%;
+   font-size:20px ;
+   line-height: 40px;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   font-style: italic;
+  }
+  .quote11 h3
+  {
+   position: absolute;
+   top:190%;
+   left:44%;
+   font-size:20px ;
+   line-height: 40px;
+   
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   font-weight: bold;
+   color: #3d0333;
+  }
+  .aboutpara
+  {
+    position: relative; 
+    top:45%;  
+    font-style: italic;
+    font-size: 20px;
+    left:52%; 
+    line-height: 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+.aboutimg{
+    position: absolute;
+    left:80%;
+    top:165%;
+   
+    
+  }
+  .aboutimg img{
+   height: 200px;
+   width: 200px;
+
+    
+  }
+
+
+  .mainback3
+  {
+    margin-top: 10px;
+    width:100%;
+    height:100%;
+  }
+  .contactimg
+  {
+    position: absolute;
+    top:202%;
+  }
+  .contactimg img{
+    background-size: 100%;
+    height: 400px;
+    width: 1519px;
+  }
+  .contactimg h1{
+    position: absolute;
+    top:75%;
+    left: 38%;;
+    color: #fefefe;
+    font-size: 70px;
+    font-family:  sans-serif;
+  }
+  .contactimg .call{
+    position: absolute;
+    top:115%;
+    left:14%;
+    height:200px;
+    width:200px;
+  background-color: #380e72;
+  border-radius: 25%;
+  }
+  .call h2{
+
+    position: absolute;
+    top:30%;
+    left:10%;
+   color: #ffffff;
+
+font-family: Georgia;
+  }
+  .call h3{
+
+    position: absolute;
+    top:30%;
+    left:25%;
+    font-size: 15px;
+   color: #ffffff;
+line-height: 40px;
+
+  }
+  .contactimg .email{
+    position: absolute;
+    top:115%;
+    left:44%;
+    height:200px;
+    width:200px;
+  background-color: #380e72;
+  border-radius: 25%;
+  }
+  .email h2{
+
+    position: absolute;
+    top:30%;
+    left:25%;
+    font-family: Georgia;
+   color: #ffffff;
+
+  }
+  .email h3{
+
+    position: absolute;
+    top:50%;
+    left:5%;
+    font-size: 12px;
+   color: #ffffff;
+
+   font-family: Georgia;
+  }
+  .contactimg .insta{
+    position: absolute;
+    top:115%;
+    left:74%;
+    height:200px;
+    width:200px;
+  background-color: #380e72;
+  border-radius: 25%;
+  }
+  .insta h2{
+
+    position: absolute;
+    top:30%;
+    left:15%;
+    font-family: Georgia;
+   color: #ffffff;
+
+  }
+  .insta h3{
+
+    position: absolute;
+    top:50%;
+    left:25%;
+    font-size: 12px;
+   color: #ffffff;
+
+   font-family: Georgia;
+  }
+
+
+  .callbut {
+    position: absolute;
+    top:80%;
+    left:20%;
+    appearance: none;
+    background-color:#d07df37c;
+    border: 0.125em solid #b300ff;
+    border-radius: 0.9375em;
+    box-sizing: border-box;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Roobert,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    font-size: 16px;
+    font-weight: bold;
+    line-height: normal;
+    margin: 0;
+    min-height: 3.75em;
+    min-width: 0;
+    outline: none;
+    padding: 1em 2.3em;
+    text-align: center;
+    text-decoration: none;
+    transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    will-change: transform;
+   }
+   
+   .callbut:disabled {
+    pointer-events: none;
+   }
+   
+   .callbut:hover {
+    color: #fff;
+    background-color: #88f3f983;
+    box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
+    transform: translateY(-2px);
+   }
+   
+   .callbut:active {
+    box-shadow: none;
+    transform: translateY(0);
+   }
+   
+   
+  .emailbut {
+    position: absolute;
+    top:80%;
+    left:20%;
+    appearance: none;
+    background-color:#d07df37c;
+    border: 0.125em solid #b300ff;
+    border-radius: 0.9375em;
+    box-sizing: border-box;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Roobert,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    font-size: 16px;
+    font-weight: bold;
+    line-height: normal;
+    margin: 0;
+    min-height: 3.75em;
+    min-width: 0;
+    outline: none;
+    padding: 1em 2.3em;
+    text-align: center;
+    text-decoration: none;
+    transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    will-change: transform;
+   }
+   
+   .emailbut:disabled {
+    pointer-events: none;
+   }
+   
+   .emailbut:hover {
+    color: #fff;
+    background-color: #88f3f983;
+    box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
+    transform: translateY(-2px);
+   }
+   
+   .emailbut:active {
+    box-shadow: none;
+    transform: translateY(0);
+   }
+   
+     
+  .instabut {
+    position: absolute;
+    top:80%;
+    left:20%;
+    appearance: none;
+    background-color:#d07df37c;
+    border: 0.125em solid #b300ff;
+    border-radius: 0.9375em;
+    box-sizing: border-box;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Roobert,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    font-size: 16px;
+    font-weight: bold;
+    line-height: normal;
+    margin: 0;
+    min-height: 3.75em;
+    min-width: 0;
+    outline: none;
+    padding: 1em 2.3em;
+    text-align: center;
+    text-decoration: none;
+    transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    will-change: transform;
+   }
+   
+   .instabut:disabled {
+    pointer-events: none;
+   }
+   
+   .instabut:hover {
+    color: #fff;
+    background-color: #88f3f983;
+    box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
+    transform: translateY(-2px);
+   }
+   
+   .instabut:active {
+    box-shadow: none;
+    transform: translateY(0);
+   }
+   
+.mainback4
+{
+  margin-top:20px;
+  height:100%;
+  width: 100%;
+  
+}
+
+.mainback4 img{
+position: relative;
+background-size: 100%;  
+  height: 100vh;
+  width:100%;
+  
+}
+
+.screenhelp
+{
+position: absolute;
+  top:320%;
+  left:8%;
+  height:75%;
+  width:85%;
+  background-color: #ffffff;
+
+}
+
+.screenhelp h1{
+  position: absolute;
+  top:5%;
+  left:44%;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size:50px ;
+  font-style: bold;
+  color: #4d62fa;
+  }
+
+  .howlogin
+  {
+    position: absolute;
+    top:25%;
+    left:80%;
+    height:25%;
+    width: 15%;
+    
+    border-radius: 10%;
+    background-color: #5466eb;
+  }
+  .howlogin h2{
+
+    position: relative;
+    top:20%;
+    left:20%;
+    color: #fff;
+    font-size: 20px;
+
+  }
+
+  
+.buttonlog{
+  position: relative;
+  top:30%;
+  left:0%;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border-style: none;
+  box-sizing: border-box;
+  color: #000000;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  
+  height: 40px;
+  line-height: 20px;
+  list-style: none;
+  margin: 0;
+  outline: none;
+  padding: 10px 16px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  transition: color 100ms;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.buttonlog:hover,
+.buttonlog:focus {
+  background-color: #f546d8;
+}
+
+
+
+.howcomplaint{
+  position: absolute;
+    top:25%;
+    left:60%;
+    height:25%;
+    width: 15%;
+    
+    border-radius: 10%;
+    background-color: #5466eb;
+}
+.howcomplaint h2{
+
+  position: relative;
+  top:18%;
+  left:22%;
+  color: #fff;
+  font-size: 20px;
+
+}
+
+.buttoncomplaint{
+  position: relative;
+  top:28%;
+  left:0%;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border-style: none;
+  box-sizing: border-box;
+  color: #000000;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  height: 40px;
+  line-height: 20px;
+  list-style: none;
+  margin: 0;
+  outline: none;
+  padding: 10px 16px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  transition: color 100ms;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.buttoncomplaint:hover,
+.buttoncomplaint:focus {
+  background-color: #f546d8;
+}
+
+
+.howregister{
+  position: absolute;
+  top:60%;
+  left:60%;
+  height:25%;
+  width: 15%;
+  
+  border-radius: 10%;
+  background-color: #5466eb;
+}
+
+.howregister h2{
+position: relative;
+top:18%;
+left:20%;
+color: #fff;
+font-size: 20px;
+
+}
+
+.buttonregister{
+  position: relative;
+  top:28%;
+  left:0%;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border-style: none;
+  box-sizing: border-box;
+  color: #000000;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  height: 40px;
+  line-height: 20px;
+  list-style: none;
+  margin: 0;
+  outline: none;
+  padding: 10px 16px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  transition: color 100ms;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.buttonregister:hover,
+.buttonregister:focus {
+  background-color: #f546d8;
+}
+
+.howcancel{
+  position: absolute;
+  top:60%;
+  left:80%;
+  height:25%;
+  width: 15%;
+  
+  border-radius: 10%;
+  background-color: #5466eb;
+}
+.howcancel h2{
+  position: relative;
+  top:18%;
+  left:20%;
+  color: #fff;
+  font-size: 20px;
+  
+  }
+
+  .buttoncancel{
+    position: relative;
+    top:28%;
+    left:0%;
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    border-style: none;
+    box-sizing: border-box;
+    color: #000000;
+    cursor: pointer;
+    display: inline-block;
+    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    height: 40px;
+    line-height: 20px;
+    list-style: none;
+    margin: 0;
+    outline: none;
+    padding: 10px 16px;
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    transition: color 100ms;
+    vertical-align: baseline;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  
+  .buttoncancel:hover,
+  .buttoncancel:focus {
+    background-color: #fa46dc;
+  }
+
+  .faq1
+  {
+    height:50%;
+    width:60%;
+    position: absolute;
+    top:25%;
+    left:7%;
+    font-family: 'Times New Roman';
+  }
+.faq1 h3{
+  position: absolute;
+  top:25%;
+  left:2%;
+}
+.faq1  h4{
+  position: absolute;
+  top:35%;
+  left:2%;
+  line-height: 30px;
+}
+
+
+.faq2
+{
+  height: 50%;
+  width: 60%;
+  position: absolute;
+  top:42%;
+  left:7%;
+  font-family: 'Times New Roman';
+}
+.faq2 h3{
+position: absolute;
+top:37%;
+left:2%;
+}
+.faq2  h4{
+position: absolute;
+top:50%;
+left:2%;
+line-height: 30px;
+}
+
+.mainback5
+{
+  margin-top:20px;
+  height:100%;
+  width: 100%;
+  
+  
+}
+
+.submainback1
+{
+  
+  height:70%;
+  width: 100%;
+  background-color: #ffffff;
+}
+.submainback1 h1
+{
+  width:50%;
+  position: relative;
+  top:20%;
+  left:42%;
+  font-size: 50px;
+  font-family: Georgia;
+  
+  
+}
+
+.singlelog
+{
+  position: relative;
+  top:20%;
+  width:100%;
+  height:68%;
+background-color: #ffffff;
+}
+#logid1{
+ position: relative;
+  left: 12%;
+  width:130px;
+  height:130px;
+  border-radius: 20%;
+}
+#logid2{
+  position: absolute;
+  top:55%;
+  left:12%;
+  font-size: 20px;
+  color: #000000;
+  font-weight: bold;
+  font-family:Georgia;
+  line-height: 20px;
+ }
+ #logid3{
+  position: absolute;
+  top:57%;
+  left:10%;
+  font-size: 15px;
+  color: #4e4a4a;
+  font-family:'Times New Roman';
+  line-height: 20px;
+ }
+
+ #mulid1{
+  position: relative;
+   left: 27%;
+   width:130px;
+   height:130px;
+   border-radius: 20%;
+ }
+ #mulid2{
+   position: absolute;
+   top:54%;
+   left:32%;
+   font-size: 20px;
+   color: #000000;
+   font-weight: bold;
+  font-family:Georgia;
+   line-height: 20px;
+  }
+  #mulid3{
+    position: absolute;
+    top:67%;
+    left:33%;
+    font-size: 15px;
+    color: #4e4a4a;
+    font-family:'Times New Roman';
+    line-height: 20px;
+   }
+  #shedulid1{
+    position: relative;
+    top:4%;
+     left: 38%;
+     width:170px;
+     height:170px;
+     border-radius: 20%;
+   }
+   #shedulid2{
+     position: absolute;
+     top:54%;
+     left:56%;
+     font-size: 20px;
+     color: #000000;
+     font-weight: bold;
+  font-family:Georgia;
+     line-height: 20px;
+    }
+    #shedulid3{
+      position: absolute;
+      top:67%;
+      left:57%;
+      font-size: 15px;
+      color: #4e4a4a;
+      font-family:'Times New Roman';
+      line-height: 20px;
+     }
+    #notificationid1{
+      position: relative;
+       left: 50%;
+       width:120px;
+       height:120px;
+       border-radius: 20%;
+     }
+     #notificationid2{
+       position: absolute;
+       top:54%;
+       left:78%;
+       font-size: 20px;
+       color: #000000;
+       font-weight: bold;
+       font-family:Georgia;
+       line-height: 20px;
+      }
+     #notificationid3{
+        
+        position: absolute;
+        top:67%;
+        left:75%;
+        font-size: 15px;
+        color: #4e4a4a;
+        font-family:'Times New Roman';
+        line-height: 20px;
+       }
+      .submainback2
+{
+  background-color: #335af6;
+  height:40%;
+  width: 100%;
+}
+
+#sponserhead{
+
+  position :relative;
+  width:20%;
+  top:10%;
+  left:33%;
+  font-family: 'Arial Narrow Bold';
+  font-style: italic;
+  color: #ffffff;
+
+}
+
+#sponserimg1{
+  position: relative;
+  top:30%;
+  left:20%;
+  height:50px;
+  width:50px;
+  border-radius: 50%;
+  
+}
+#sponsername1{
+  position: relative;
+  width:13%;
+  top:18%;
+  left:25%;
+  font-size: 18px;
+  color: #fff;
+
+}
+#sponserimg2{
+  position: relative;
+  top:20%;
+  left:25%;
+  height:80px;
+  width:80px;
+  border-radius: 50%;
+  
+}
+#sponsername2{
+  position: relative;
+  top:2%;
+  width:50%;
+  left:33%;
+  font-size: 30px;
+  color: #fff;
+
+}
+
+
+#sponserimg3{
+  position: relative;
+  top:10%;
+  left:20%;
+  height:50px;
+  width:50px;
+  border-radius: 50%;
+  
+}
+#sponsername3{
+  position: relative;
+  width:13%;
+  top:0%;
+  left:25%;
+  font-size: 18px;
+  color: #fff;
+
+}
+
+#sponserimg4{
+  position: relative;
+  top:-15%;
+  left:40%;
+  height:50px;
+  width:50px;
+  border-radius: 50%;
+  
+}
+#sponsername4{
+  position: relative;
+  top:-27%;
+  width:13%;
+  left:45%;
+  font-size: 18px;
+  color: #fff;
+
+}
+
+.sponsercontact{
+
+  position: absolute;
+  top:490%;
+  left:70%;
+  height:29%;
+  width:30%;
+ 
+
+}
+#sponserwhatsapp{
+  position: relative;
+  top:25%;
+  left:20%;
+  height:70px;
+  width:70px;
+  border-radius: 20%;
+}
+#sponserinstagram{
+  position: relative;
+  top:25%;
+  left:25%;
+  height:70px;
+  width:70px;
+  border-radius: 20%;
+}
+#contact_email{
+  position: relative;
+  width:70%;
+  top:10%;
+  left:30%;
+color:#fff ;
+}
+.dong {
+  height: 0px;
+  margin-top: 120px;
+  background-color: #000;
+}
+    </style>
+</head>
+<body>
+    <div class="mainback">
+      <div class="centre">
+
+        <div class="navbar">
+           
+            <div class="logo">
+
+            <img src="Images/logo.jpg" >
+
+            </div>
+            <div class="name">
+            <div class="waviy">
+                <span style="--i:1">S</span>
+                <span style="--i:2">i</span>
+                <span style="--i:3">m</span>
+                <span style="--i:4">p</span>
+                <span style="--i:5">l</span>
+                <span style="--i:6">y&nbsp&nbsp</span>
+                <span style="--i:7">B</span>
+                <span style="--i:8">o</span>
+                <span style="--i:9">o</span>
+                <span style="--i:10">k</span>
+             
+               </div>
+            </div>   </div>
+     
+        <div class="area" >
+            <ul class="circles">
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+            </ul>
+    </div >
+    <div class="paraimg">
+        <img src="Images/registerimg.jpg">
+
+        <div class="para1">
+        <h2>You can register<br> &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbspyour shop <br>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp   &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp  with us . . .</h2>
+        </div>    </div>
+       
+        <div class="rightmenue">
+            <img src="Images/wood4.png">
+            <div class="allimg">
+                <img src="Images/barber.jpg" /><br><br><br>
+                <img src="Images/parlour.jpg"/><br><br><br>
+                <img src="Images/doctor.png"/><br><br><br>
+                <img src="Images/hotel.png"/><br><br><br>
+                <img src="Images/hall.jpg"/><br><br><br>
+            </div>
+            <div class="para2">
+                
+                Let's &nbspStart &nbspRegistration .&nbsp.&nbsp.
+
+            </div>
+           
+           
+        <div class="allbutton">
+             <a href="Barbar Registration Form.php"><button class="glow-on-hover">B&nbspa&nbspr&nbspb&nbspe&nbspr</button></a><br><br><br><br>
+             <a href="Parlour Registration Form.php"><button class="glow-on-hover">P&nbspa&nbspr&nbspl&nbspo&nbspu&nbspr</button></a><br><br><br><br>
+                <a href="Doctor Registration Form.php"> <button class="glow-on-hover">D&nbspo&nbspc&nbspt&nbspo&nbspr</button></a><br><br><br><br>
+                    <a href="Hotel Registration Form.php"> <button class="glow-on-hover">H&nbspo&nbspt&nbspe&nbspl</button></a><br><br><br><br>
+                        <a href="Hall Registration Form.php"> <button class="glow-on-hover">B&nbspa&nbspn&nbspq&nbspu&nbspe&nbspt &nbspH&nbspa&nbspl&nbspl</button><br><br><br>
+            
+
+            </div>
+            
+        </div>
+
+        <div class="collage">
+
+        </div>
+        
+      </div>
+      </div>
+     
+      
+      <div class="menu">
+            
+        <a href ="AdminSignIn.php" >Sign in</a>      <a href ="#section2" >About</a> <a href ="#section3" >Contact Us</a> <a href ="#section4">Help</a>   
+    </div> 
+    <div class="bottom">
+    
+
+       <a href="ReviewDisplay.php"> <button class="but2">Review</button></a>
+        <a href="complaintform.php"> <button class="but3">Complaint</button></a>
+        <a href="feedbackform.php"><button class="but4">Feedback</button></a> 
+     
+     
+      </div>
+      <div class="mainback2" id="section2">
+
+        <div class="head2">
+<h1>About </h1>
+        </div>
+        <div class="aboutimg">
+            
+            </div>
+            <div class="quote11">
+                <h2>What is Simply Book</h2>
+                <p>Simply Book is a  booking software for different needs. It will provide you comfort in bookings.
+                   In this software you can book<br> your appointment and also can keep track on appointments.
+                   you can book appointment through single sign in for different needs. <br> Be the member of Simply Book family. 
+                </p>
+                </div>
+        <div class="aboutpara">
+         
+            <p>
+                &nbsp&nbspWe have tried to  developed the wesite according to user's different needs. 
+                We have solved the big <br>problem of multiple sign in on different website to fulfill different booking needs. Our website 
+            provide you a<br> more interactive approach towards booking.&nbsp&nbsp This will help you to book an appointment and keep track on <br>your appointments. 
+            You can simply book appointment for your   different needs. 
+            <br>This website provide comfort for admin to register their shop and communicate<br> with their customers in better way<br><br>Join with us and save your precious time with<br> <b>Simply Book </b> 
+                
+        
+        </p>
+        </div>
+      </div>
+      <div class="mainback3" id="section3">
+      <div class="contactimg">
+        <img src="Images/contact.jpg">
+        <h1>Contact Us</h1>
+        <div class="call">
+       <h2>&nbspCall Us on : </h2><h3><br> 9371493392</h3>
+       <a href="tel:+91 9371493392"><button class="callbut"> <b>Call</b></button></a>
+        </div>
+        <div class="email">
+            <h2>Email :</h2><h3> <br>simplybook24@gmail.com </h3>
+            <a href="mailto:simplybook24@gmail.com"><button class="emailbut"> <b>Gmail</b></button></a>
+             </div>
+             <div class="insta">
+                <h2>Instagram :</h2><h3> <br> @ simplybook24 </h3>
+                <a href="https://www.instagram.com/simplybook24?igsh=MTE5NzZrc3k5azEybw=="><button class="instabut"> <b>Open</b></button></a>
+                 </div>
+                 
+      </div>
+
+
+      </div>
+      <div class="mainback4" id="section4">
+
+           <img src="Images/backhelp.jpeg">
+           
+    
+        </div>
+        <div class="screenhelp" >
+            <h1>Help</h1>
+            <div class="faq1">
+                <h2>Frequently Asked Questions</h2>
+              
+                <h3>1.My data is secure or not ?<br><br><br>
+                    <h4>&nbsp&nbsp&nbsp&nbspYour data is completely secure there is no misuse of your data .<br> &nbsp&nbsp&nbsp&nbspIt is protected .</h4> </h3>
+               
+            </div>
+            <div class="faq2">
+                
+              
+                <h3>2.How this website is better than other  ?<br><br><br><br>
+                    <h4>&nbsp&nbsp&nbsp&nbspWe are able to book appointments for multiple purpose at the same time  .<br> &nbsp&nbsp&nbsp&nbspThat,s why we are better from others . They only able to book<br>  &nbsp&nbsp&nbsp&nbspappointemt for specific purpose.</h4> </h3>
+               
+            </div>
+            <div class="howlogin">
+                <h2>&nbsp&nbspHow to Sign <br>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbspin ?</h2>
+                <a href="sign in admin.pdf"><button class="buttonlog">Click Here</button></a>
+                </div>  
+            <div class="howcomplaint">
+                    <h2>&nbsp&nbsp&nbspHow do i <br>&nbspcomplaint ?</h2>
+                    <a href="complaint admin.pdf">  <button class="buttoncomplaint">Click Here</button></a>
+            </div>
+            <div class="howregister">
+                <h2>How to register <br>&nbsp&nbsp&nbsp&nbsp&nbsp&nbspshop ?</h2>
+                <a href="register shop.pdf"><button class="buttonregister">Click Here</button></a>
+            </div>
+            <div class="howcancel">
+                <h2>How to cancel &nbspregistration ?</h2>
+                <a href="cancel registartion.pdf"><button class="buttoncancel">Click Here</button></a>
+            </div>
+            
+        </div>
+        <div class="mainback5">
+            <div class="submainback1">
+                <h1> Features</h1>
+                <div class="singlelog">
+                    <img  src="Images/log in .jpg" id="logid1" onmouseover="fun1()" onmouseout="fun2()">
+                    <h3 id="logid2" onmouseover="fun1()" onmouseout="fun2()">Single sign up </h3>
+                    <h3 id="logid3"> </h3>
+
+                    <img  src="Images/multiple appointment.jpg" id="mulid1" onmouseover="fun5()" onmouseout="fun6()">
+                    <h3 id="mulid2" onmouseover="fun5()" onmouseout="fun6()">Multiple appointements</h3>
+                    <h3 id="mulid3"></h3>
+
+                    <img  src="Images/shedul.jpg" onmouseover="fun3()" onmouseout="fun4()" id="shedulid1">
+                    <h3 id="shedulid2" onmouseover="fun3()" onmouseout="fun4()">Schedule Tracker</h3>
+                    <h3 id="shedulid3"> </h3>
+
+                    <img  src="Images/notification.jpg" id="notificationid1" onmouseover="fun7()" onmouseout="fun8()">
+                    <h3 id="notificationid2" onmouseover="fun7()" onmouseout="fun8()">Get notification</h3>
+                    <h3 id="notificationid3"></h3>
+
+                    
+                </div>
+            </div>
+            <div class="submainback2">
+                <h2 id="sponserhead"><b>Our sponsor</bb></h2>
+               
+                    <img src="Images/sponser parlour.png" id="sponserimg2"><h3 id="sponsername2">Makeover Parlour</h3>
+                <div class="sponsercontact">
+                <h3 id="contact_email">Contact No : +91 9371493392<br><br>Email : simplybook24@gmail.com</h3>
+                <a href="tel:9371493392"><img src="Images/whatsapp1.jpg" id="sponserwhatsapp"></a>
+               <a href="https://www.instagram.com/simplybook24?igsh=MTE5NzZrc3k5azEybw=="><img src="Images/instagram1.jpg" id="sponserinstagram">
+
+                </div>
+            </div>
+           
+
+        </div>
+        <div class="dong">
+            <iframe
+                       src="https://www.chatbase.co/chatbot-iframe/sEYZkzTU0FlUNFXCzzQns"
+                       title="✨ Simply Book ✨"
+                       width="1px"
+                       style="height: 1px; min-height: 1px"
+                       frameborder="0"
+                       ></iframe>
+           
+           
+           
+              </div>
+        <script>
+            window.embeddedChatbotConfig = {
+            chatbotId: "sEYZkzTU0FlUNFXCzzQns",
+            domain: "www.chatbase.co"
+            }
+            </script>
+            <script
+            src="https://www.chatbase.co/embed.min.js"
+            chatbotId="sEYZkzTU0FlUNFXCzzQns"
+            domain="www.chatbase.co"
+            defer>
+            </script>
+</body>
+<script language="javascript" type="text/javascript">
+
+
+
+    function fun3(){
+   document.getElementById("shedulid3").innerHTML="&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbspYou can simply keep<br> &nbsp&nbsptrack on your appointments ";
+    }
+    function fun4(){
+   document.getElementById("shedulid3").innerHTML=" ";
+    }
+    function fun1(){
+   document.getElementById("logid3").innerHTML="<br><br>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbspYou can simply book <br>appointments through single sign up ";
+    }
+    function fun2(){
+   document.getElementById("logid3").innerHTML=" ";
+    }
+
+    function fun5(){
+    document.getElementById("mulid3").innerHTML=" &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbspYou can simply book <br>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbspmultiple appointments  ";
+}
+function fun6(){
+    document.getElementById("mulid3").innerHTML="  ";
+}
+function fun7(){
+    document.getElementById("notificationid3").innerHTML=" &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbspYou will be notify before your <br> &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp appointments   ";
+}
+function fun8(){
+    document.getElementById("notificationid3").innerHTML="  ";
+}
+
+    </script>
+</html>

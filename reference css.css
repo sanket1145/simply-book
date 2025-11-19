@@ -1,0 +1,496 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins',sans-serif;
+
+}
+
+.container{
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f3f5f8;
+}
+nav{
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    height: 80px;
+    z-index: 111;
+ 
+}
+.navbar
+{
+
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+}
+.navbar .logo{
+    width: 100px;
+    height: 30px 0;
+    cursor: pointer;
+    border-radius: 50%;
+    margin-left: 79px;
+}
+.links a{
+    font-size: 30px;
+    color: #3d535f;
+    margin: 25px 10px;
+}
+.wrapper{
+    display: flex;
+    width: 100%;
+    height: calc(100vh-80px);
+    justify-content: center;
+    align-items: center;
+    padding: 0 10%;
+    overflow: hidden;
+}
+.wrapper::before{
+    position: absolute;
+    content: '';
+    height: 600px;
+    width: 600px;
+    border-radius: 50%;
+    left: -12%;
+    top: 40%;
+    background: linear-gradient(45deg,#7f00ff,pink);
+    animation: object1 6s linear infinite;
+}
+.wrapper::after{
+    position: absolute;
+    content: '';
+    height: 200px;
+  width: 200px;
+  border-radius: 50%;
+  left: 5%;
+  top: -5%;
+    background: linear-gradient(45deg,#7f00ff,pink);
+    animation: object2 6s linear infinite;
+}
+@keyframes object1 {
+    50%{
+        left: -13%;
+        top: 41%;
+    }
+}
+@keyframes object2{
+    50%{
+        left: 1%;
+        top: 1%;
+    }
+}
+.cols{
+    width: 50%;
+}
+.cols0{
+    z-index: 5;
+}
+.topline{
+    display: block;
+    position: relative;
+    font-size: 35px;
+    letter-spacing: 5px;
+    color: #3d535f;
+}
+.topline::after{
+    position: absolute;
+    content: '';
+    height: 4px;
+    width: 45px;
+    bottom: 10px;
+    background-color: #7f00ff;
+}
+h1{
+    display: block;
+    font-size: 7em;
+    font-weight: 900;
+    color: #3d535f;
+}
+.multitext{
+    color: #7f00ff;
+    text-transform: capitalize;
+}
+p{
+    display: block;
+    width: 90%;
+    font-size: 1.2em;
+    color: #3d535f;
+}
+.btns{
+    width: 100%;
+    position: relative;
+    left: 150px;
+}
+button{
+    outline: none;
+    border: none;
+    cursor: pointer;
+    font-size: 25px;
+    font-weight: 400;
+    color: #fff;
+    background-color: #3d535f;
+    padding: 8px 4px;
+    margin: 40px 5px;
+    letter-spacing: 2px;
+    text-transform: capitalize;
+    box-shadow: ;
+    margin: 40px 5px;
+    letter-spacing: 2px;
+    box-shadow: 0 15px;
+}
+.btn{
+    padding: 15px 40px;
+    border: none;
+    outline: none;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 12px;
+    padding-left: 10px;
+}
+.btn::after{
+    content: '';
+    z-index: -1;
+    position: absolute;
+    width: 140%;
+    height: 100%;
+    background-color: #333;
+    left: -36px;
+    top: 0;
+    border-radius: 10px;
+}
+.btn::before{
+    content: '';
+    background: linear-gradient(45deg,#7f00ff,#42c010,#7f00ff,#48FF00,#7f00ff,#00bcd4,#7f00ff,#48FF00);
+    position: absolute;
+    top: -2PX;
+left: -50PX;
+background-size: 600%;
+z-index: -1;
+width: calc(100% + 65px);
+height: calc(100% + 10px);
+filter: blur(8px);
+transition: opacity .3s ease-in-out;
+border-radius: 10px;
+opacity: 1;
+animation: glowing 20s linear infinite alternate;
+}
+@keyframes glowing {
+    0%{
+        background-position: 0,0;
+    }
+    50%{
+        background-position: 400%,0;
+    }
+    
+    100%{
+        background-position: 0,0;
+    }
+    
+    }
+    
+.btn:hover::before{
+    opacity: 1;
+}
+.btn:active::after{
+    background: transparent;
+}
+.btn:active{
+    color: #000;
+    font-weight: bold;
+}
+.imgbox{
+    position: relative;
+    height: 100%;
+    width: calc(130%-80px);
+
+}
+.imgbox img{
+    position: relative;
+    height: 254%;
+    width: 471px;
+    top: 100px;
+    border-radius: 300px;
+    animation: animateuser 4s linear infinite;
+
+}
+@keyframes animateuser {
+    50%{
+        right: 30px;
+        top: -90px;
+    }
+    
+}
+.imgbox #splsh{
+    position: absolute;
+  top: 52%;
+  left: 120%;
+  transform: translate(-50%,-50%) rotate(-90deg);
+  height: 1465px;
+  width: 160%;
+  filter: saturate(200%);
+  animation: animate 4s linear infinite;
+}
+@keyframes animate {
+    50%{
+        top: 51%;
+        left: 121%;
+        width: 155%;
+    }
+    
+}
+.meet{
+    width: 1277px;
+  margin-left: 156px;
+  margin-top: -200px;
+ 
+  background: linear-gradient(45deg,#7f00ff,pink);
+}
+.title{
+    font-size: 150px;
+    /*-webkit-text-stroke: 1px #fff;*/
+    color: transparent;
+    background-image: linear-gradient(#00d4ac,#00d4ac);
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-position: -1300px 0;
+    animation: baccolor 5s linear infinite alternate;
+}
+@keyframes baccolor{
+    100%{
+        background-position: 0 0;
+    }
+}
+.box{
+    position: relative;
+    width: 518px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #060c21;
+}
+.scroll-object .box::before{
+    content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+
+  bottom: -2px;
+  background: #fff;
+  z-index: -1;
+}
+.scroll-object .box::after{
+    content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+
+  bottom: -2px;
+  background: #fff;
+  z-index: -2;
+  filter: blur(40px);
+}
+.scroll-object .box::before,
+.scroll-object .box::after{
+    background: linear-gradient(235deg,#89ff00,#060c21,#00bcd4);
+}
+.content1{
+    color: #fff;
+    padding: 20px;
+}
+.content1 h1{
+    color: #00bcd4;
+margin-top: -107px;
+margin-left: 21px;
+}
+.content1 p{
+    color: #5b8c23;
+margin-left: -35px;
+margin-top: 20px;
+}
+.finalbox{
+    width: 1076px;
+    background-color: #fff;
+}
+.box1{
+    position: relative;
+width: 403px;
+height: 295px;
+display: flex;
+justify-content: center;
+align-items: center;
+background: #060c21;
+margin-left: 638px;
+margin-top: -293px;
+}
+.scroll-object .box1::before{
+    content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+
+  bottom: -2px;
+  background: #fff;
+  z-index: -1;
+}
+.scroll-object .box1::after{
+    content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+
+  bottom: -2px;
+  background: #fff;
+  z-index: -2;
+  filter: blur(40px);
+}
+.scroll-object .box1::before,
+.scroll-object .box1::after{
+    background: linear-gradient(235deg,#89ff00,#060c21,#00bcd4);
+}
+.content2{
+    color: #fff;
+    padding: 20px;
+}
+.btn{
+    padding: 15px 40px;
+    border: none;
+    outline: none;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 12px;
+    padding-left: 10px;
+}
+.btn::after{
+    content: '';
+    z-index: -1;
+    position: absolute;
+    width: 140%;
+    height: 100%;
+    background-color: #333;
+    left: -36px;
+    top: 0;
+    border-radius: 10px;
+}
+.btn::before{
+    content: '';
+    background: linear-gradient(45deg,#00bcd4,#42c010,#16a5bb,#48FF00,#00FFD5,#00bcd4,#00bcd4,#48FF00);
+    position: absolute;
+    top: -2PX;
+left: -50PX;
+background-size: 600%;
+z-index: -1;
+width: calc(100% + 65px);
+height: calc(100% + 10px);
+filter: blur(8px);
+transition: opacity .3s ease-in-out;
+border-radius: 10px;
+opacity: 1;
+animation: glowing 20s linear infinite alternate;
+}
+@keyframes glowing {
+    0%{
+        background-position: 0,0;
+    }
+    50%{
+        background-position: 400%,0;
+    }
+    
+    100%{
+        background-position: 0,0;
+    }
+    
+    }
+    
+.btn:hover::before{
+    opacity: 1;
+}
+.btn:active::after{
+    background: transparent;
+}
+.btn:active{
+    color: #000;
+    font-weight: bold;
+}
+.scroll-bg
+{
+    
+    width: 75%;
+    margin: 1% auto;
+    padding: 26px;
+    border-radius: 50px;
+    border-style:solid;
+
+
+
+}
+.scroll-div{
+    width: 1109px;
+    border-color: black;
+    height: 360px;
+    overflow: hidden;
+ 
+    overflow-y: scroll;
+}
+.scroll-object{
+    color: black;
+font-family: cursive;
+font-size: 15px;
+padding:45px;
+
+
+}
+.contact-div{
+    width: 1250px;
+    background-color: white;
+    margin-left: 138px;
+    height: 736px;
+    border-radius: 50px;
+  
+    background: linear-gradient(235deg,#89ff00,#060c21,#00bcd4);
+    
+}
+.contact-div .con{
+    font-size: 90px;
+    color: white;
+}
+.contact{
+    font-size: 93px;
+    padding-left: 39px;
+    width: 677px;
+}
+.contact .para{
+    font-size: 50px;
+    color: #000;
+}
+.opening{
+    width: 500px;
+}
+.opening .op{
+    margin-top: -725px;
+  margin-left: 684px;
+  color: white;
+  font-size: 90px;
+}
+.opening .op1{
+    margin-top: 95px;
+    margin-left: 684px;
+    font-size: 50px;
+  color: white;
+}

@@ -1,0 +1,109 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:'Poppins', sans-serif ;
+}
+.hero{
+    width: 100%;
+    min-height: 100vh;
+    background-image: url(allimges/pa5.jpg);
+    background-position: center;
+    background-size: cover;
+    padding: 10px 10%;
+    overflow: hidden;
+    position: relative;
+}
+nav{
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo
+{
+    width: 140px;
+    border-radius: 60px;
+}
+.content{
+    margin-top: 10%;
+    max-width: 600px;
+}
+.content h1{
+    font-size: 70px;
+    color: #fff ;
+   
+}
+.feature-img{
+    width: 435px;
+  position: absolute;
+  bottom: 100px;
+  right: 21%;
+  height: 483px;
+  border-radius: 201px;
+  background: linear-gradient(45deg,#00bcd4,#42c010,#16a5bb,#48FF00,#00FFD5,#00bcd4,#00bcd4,#48FF00);
+}
+.anim{
+    opacity: 0;
+    transform: translateY(30px);
+    animation: moveup 0.5s linear forwards;
+    
+
+}
+@keyframes moveup {
+    100%{
+        opacity: 1;
+        transform: translateY(-1px);
+    }
+}
+.meet{
+    width: 1277px;
+  margin-left: 156px;
+  margin-top: -79px;
+  border-style: dotted;
+  background-color: #000;
+}
+.title{
+    font-size: 150px;
+    /*-webkit-text-stroke: 1px #fff;*/
+    color: transparent;
+    background-image: linear-gradient(#00d4ac,#00d4ac);
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-position: -1300px 0;
+    animation: baccolor 5s linear infinite alternate;
+}
+@keyframes baccolor{
+    100%{
+        background-position: 0 0;
+    }
+}
+
+.scroll-bg
+{
+    
+    width: 75%;
+    margin: 1% auto;
+    padding: 26px;
+    border-radius: 50px;
+    border-style:solid;
+
+
+
+}
+.scroll-div{
+    width: 1109px;
+    border-color: black;
+    height: 360px;
+    overflow: hidden;
+ 
+    overflow-y: scroll;
+}
+.scroll-object{
+    color: black;
+font-family: cursive;
+font-size: 15px;
+padding:45px;
+
+
+}

@@ -1,0 +1,243 @@
+<?php
+session_start();
+include("connection.php");
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Getting the submitted email
+    $email = $_POST['email'] ?? '';
+
+    // Validate email
+    if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo "Please enter a valid email address.";
+        exit();
+    }
+
+    // Check if the email exists in the database
+    $checkEmailQuery = "SELECT COUNT(*) AS count FROM adminsignin WHERE emailid = ?";
+    $stmtCheckEmail = $conn->prepare($checkEmailQuery);
+    $stmtCheckEmail->bind_param("s", $email);
+    $stmtCheckEmail->execute();
+    $resultCheckEmail = $stmtCheckEmail->get_result();
+
+    $row = $resultCheckEmail->fetch_assoc();
+    $count = $row['count'];
+
+    // Close the statement
+    $stmtCheckEmail->close();
+
+    if ($count > 0) {
+        // Email exists, proceed to password_reset_code.php
+        header("Location: password_reset_code.php?email=" . urlencode($email));
+        exit();
+    } else {
+        // Email does not exist, show alert
+        echo "Email not found. Please login first.";
+        exit();
+    }
+}
+
+?>
+<!DOCTYPE html>
+    <head>
+   
+        <title>Email Verification form </title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+    margin: auto;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: auto;
+    background: linear-gradient(315deg, rgba(101,0,94,1) 3%, rgba(60,132,206,1) 38%, rgba(48,238,226,1) 68%, rgba(255,25,25,1) 98%);
+    animation: gradient 15s ease infinite;
+    background-size: 400% 400%;
+    background-attachment: fixed;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+.wave {
+    background: rgb(255 255 255 / 25%);
+    border-radius: 1000% 1000% 0 0;
+    position: fixed;
+    width: 200%;
+    height: 12em;
+    animation: wave 10s -3s linear infinite;
+    transform: translate3d(0, 0, 0);
+    opacity: 0.8;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.wave:nth-of-type(2) {
+    bottom: -1.25em;
+    animation: wave 18s linear reverse infinite;
+    opacity: 0.8;
+}
+
+.wave:nth-of-type(3) {
+    bottom: -2.5em;
+    animation: wave 20s -1s reverse infinite;
+    opacity: 0.9;
+}
+
+@keyframes wave {
+    2% {
+        transform: translateX(1);
+    }
+
+    25% {
+        transform: translateX(-25%);
+    }
+
+    50% {
+        transform: translateX(-50%);
+    }
+
+    75% {
+        transform: translateX(-25%);
+    }
+
+    100% {
+        transform: translateX(1);
+    }
+}
+.container{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    column-gap: 60px;
+}
+.form{
+    position: absolute;
+    max-width: 430px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 6px;
+    background: whitesmoke;
+    border-radius: 30px;
+    box-shadow: 0 0 8px 0 rgb(2, 12, 22);
+}
+header{
+    font-size: 30px;
+    font-weight: 600;
+    color: #232836;
+    text-align: center;
+}
+form{
+    margin-top: 30px;
+  
+}
+.form .field{
+    position: relative;
+    height: 50px;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+.field input,
+.field button{
+    height: 100%;
+    width: 100%;
+    border: none;
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 6px;
+}
+.field input{
+    outline: none;
+    padding: 0 15px;
+    border: 1px solid#CACACA;
+}
+.field input:focus{
+    border-bottom-width: 2px;
+    border-color: dodgerblue;
+    box-shadow: 0 0 8px 0 dodgerblue;
+}
+.eye-icon{
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #8b8b8b;
+    cursor: pointer;
+    padding: 5px;
+}
+.field button{
+    color: white;
+    background-color: #0171d3;
+    transition: all 0.3s ease;
+    cursor: pointer;
+	font-family: bold;
+}
+.field button:hover{
+    background-color: #016dcb;
+}
+.form-link{
+    text-align: center;
+    margin-top: 10px;
+}
+.form-link span,
+.form-link a{
+    font-size: 14px;
+    font-weight: 400;
+    color: #232836;
+}
+.form a{
+    color: #0171d3;
+    text-decoration: none;
+}
+.form-content a:hover{
+    text-decoration: underline; 
+}
+</style>              
+       
+                        
+    </head>
+    <body>
+	 <div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+		</div>
+        <section class="container forms">
+            <div class="form login">
+                <div class="form-content">
+                    <header><b>Verify Email</b></header>
+                    <form method="Post" action="password_reset_code.php">
+                        <div class="field input-field">
+                            <input type="emailid" placeholder="Enter Emailid" class="input" id="t1" name="email" required>
+                        </div>
+                    
+                        <div class="field button-field">
+                            <button type="submit" name="submit"><h3><b>Send Email</b></h3></button>
+                        </div>
+                    </form>
+
+                </div>
+
+
+            </div>
+        </section>
+    </body>
+</html>
+
